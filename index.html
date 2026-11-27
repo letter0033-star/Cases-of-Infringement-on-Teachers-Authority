@@ -230,7 +230,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:24px}
 #nav:hover{opacity:1}
 #nav button{background:#fff;border:1.5px solid var(--rule);font-size:17px;padding:5px 12px;cursor:pointer;color:var(--deep);font-weight:700}
 /* overview */
-#stage.ov .page{opacity:1;visibility:visible;transform:none!important;cursor:pointer;outline:6px solid var(--rule)}
+#stage.ov .page{opacity:1;visibility:visible;cursor:pointer;outline:6px solid var(--rule)}
 #stage.ov .page:hover{outline-color:var(--acc)}
 #stage.ov .page *{pointer-events:none}
 #stage.ov .rv,#stage.ov .st{opacity:1;transform:none}
@@ -334,8 +334,25 @@ body.print .page{overflow:visible;position:relative;opacity:1;visibility:visible
 body.print .pnote{display:block}
 .pnote{display:none;width:960px;margin:8px auto 40px;background:#fff;padding:18px 24px;font-size:15px;line-height:1.7;border-left:6px solid var(--acc)}
 body.print #nav,body.print #notes,body.print #drawer,body.print #scrim,body.print .bar-top{display:none}
-@media print{body.print{background:#fff}.pnote{break-after:page}}
+@media print{html,body.print{height:auto!important;overflow:visible!important}body.print{background:#fff}body.print .page{overflow:hidden}.pnote{break-after:page}}
 aside.notes,template{display:none}
+.pnote .web-only{display:none}
+/* 인쇄용 원고 화면 전용 버튼 */
+#pbar{display:none}
+body.print #pbar{display:flex;gap:10px;position:fixed;top:18px;right:24px;z-index:60}
+#pbar button{font-family:inherit;font-size:16px;font-weight:700;padding:10px 18px;border-radius:999px;cursor:pointer;border:2px solid var(--main);background:#fff;color:var(--main);box-shadow:0 4px 14px rgba(0,0,0,.15)}
+#pbar button:hover{background:var(--main);color:#fff}
+#pbar #pb_print{background:var(--main);color:#fff}#pbar #pb_print:hover{background:var(--deep)}
+#pbar small{font-size:12px;font-weight:500;opacity:.75;margin-left:4px}
+@media print{#pbar{display:none!important}}
+/* ===== PRINT v7 : A4 가로 한 장 = 왼쪽 슬라이드(165mm) + 오른쪽 설명(108mm), 글자 자동 축소 ===== */
+@page{size:A4 landscape;margin:10mm}
+body.print .psheet{display:flex;align-items:flex-start;gap:4mm;width:277mm;height:188mm;margin:0 auto;overflow:hidden;box-sizing:border-box}
+body.print .psheet .page{zoom:.3248;margin:0;box-shadow:none;flex:none}
+body.print .psheet .pnote{box-sizing:border-box;flex:none;width:108mm;height:188mm;margin:0;padding:3mm 4mm 3mm 5mm;font-size:14px;line-height:1.62;overflow:hidden;border-left:5px solid var(--acc);background:#fff}
+@media screen{body.print .psheet{background:#fff;padding:0;margin:0 auto 28px;box-shadow:0 4px 18px rgba(0,0,0,.15);box-sizing:content-box}}
+@media print{body.print .psheet{break-inside:avoid}body.print .psheet+.psheet{break-before:page}body.print .psheet .page,body.print .psheet .pnote{break-before:auto;break-after:auto;break-inside:avoid}}
+
 .track{position:relative;height:120px;margin-top:30px}
 .track .ln{position:absolute;left:0;right:0;top:56px;height:8px;background:var(--t3)}
 .track .fill{position:absolute;left:0;top:56px;height:8px;background:var(--main);width:0;transition:width 1.4s var(--ez)}
@@ -535,7 +552,7 @@ body.print *:hover{translate:none!important;scale:none!important}
   <div class="sub rv" style="--i:3;margin-top:14px">교육활동 침해 사안,<br>첫 신고부터 마지막 이행까지</div>
   <div class="meta rv" style="--i:4">1차시 　매뉴얼을 지도처럼 읽기<br>2차시 　한 사안의 77일 따라가기<br><span style="opacity:.75">2027. 2. 18. · 강릉 모산초등학교 교감 김영삼</span></div>
  </div>
- <aside class="notes">반갑습니다. 오늘 연수의 제목은 '사례로 배우는 교육활동 보호'이고, 두 시간 동안 함께 붙들 열쇠말은 '교감의 시계'입니다. 교육활동 침해 사안은 신고가 들어오는 순간부터 법이 정한 시계가 돌아가기 시작합니다. 24시간, 5일, 21일, 90일. 이 숫자들 사이에서 교감은 <b>절차를 지키는 사람</b>이면서 동시에 <b>상처 입은 선생님 곁을 지키는 사람</b>입니다. 1차시에는 2026년도 일부개정 매뉴얼을 '어디를 펴면 무엇이 있는지' 지도처럼 읽고, 2차시에는 제가 교감으로 직접 처리했던 실제 사안 하나를 77일 동안 따라가 보겠습니다.<br><br>[진행 팁] 화면 오른쪽 절반 클릭 = 다음, 왼쪽 절반 클릭 = 이전(→·Space·← 키도 가능), N 키 = 강사 노트, O = 쪽 목록, P = 인쇄용 원고 보기.</aside>
+ <aside class="notes">반갑습니다. 오늘 연수의 제목은 '사례로 배우는 교육활동 보호'이고, 두 시간 동안 함께 붙들 열쇠말은 '교감의 시계'입니다. 교육활동 침해 사안은 신고가 들어오는 순간부터 법이 정한 시계가 돌아가기 시작합니다. 24시간, 5일, 21일, 90일. 이 숫자들 사이에서 교감은 <b>절차를 지키는 사람</b>이면서 동시에 <b>상처 입은 선생님 곁을 지키는 사람</b>입니다. 1차시에는 2026년도 일부개정 매뉴얼을 '어디를 펴면 무엇이 있는지' 지도처럼 읽고, 2차시에는 제가 교감으로 직접 처리했던 실제 사안 하나를 77일 동안 따라가 보겠습니다.<span class="web-only"><br><br>[진행 팁] 화면 오른쪽 절반 클릭 = 다음, 왼쪽 절반 클릭 = 이전(→·Space·← 키도 가능), N 키 = 강사 노트, O = 쪽 목록, P = 인쇄용 원고 보기.</span></aside>
 </section>
 
 <!-- ===================== 오프닝 장면 ===================== -->
@@ -667,7 +684,7 @@ body.print *:hover{translate:none!important;scale:none!important}
   <div class="card org st" style="margin-top:26px;font-size:23px;line-height:1.55"><b>관문에서 떨어지면?</b> 동료·관리자와의 근무조건·업무분장·갑질 갈등은 침해 사안이 아니라 <b>고충심사청구 · 소청심사청구 · 직장 내 괴롭힘(갑질) 신고 · 국가인권위원회 진정</b>으로 안내합니다.</div>
  </div>
  <div class="src">근거 | 매뉴얼 2–3쪽(개념·주체·대상), 5쪽 Q&A(동료 갈등), 86쪽(침해 이외 사안 대응)</div>
- <aside class="notes">렌즈 ①은 '성립'입니다. → 키를 누를 때마다 관문이 하나씩 열립니다. 첫째 관문, 누가 했는가. 학생과 보호자 등입니다. 보호자에는 친인척·지인도 포함될 수 있습니다. 둘째, 누구에게. 교육활동 중인 교원이고, 기간제 선생님도 똑같이 보호받습니다. 다만 방과후 강사 같은 초·중등교육법 제22조의 강사는 현행법상 위원회 개최 근거가 없습니다. 이때도 학생 조치는 생활교육위원회 등으로, 지원은 교원에 준해서 할 수 있다고 매뉴얼은 안내합니다. 셋째, 무엇을. 법과 고시가 정한 유형에 해당해야 합니다.<br>마지막 줄이 중요합니다. 교사 간 갈등이나 관리자와의 갈등은 이 절차가 아닙니다. 신규 교감이 가장 헷갈려하는 지점입니다.</aside>
+ <aside class="notes">렌즈 ①은 '성립'입니다. <span class="web-only">→ 키를 누를 때마다 관문이 하나씩 열립니다. </span>첫째 관문, 누가 했는가. 학생과 보호자 등입니다. 보호자에는 친인척·지인도 포함될 수 있습니다. 둘째, 누구에게. 교육활동 중인 교원이고, 기간제 선생님도 똑같이 보호받습니다. 다만 방과후 강사 같은 초·중등교육법 제22조의 강사는 현행법상 위원회 개최 근거가 없습니다. 이때도 학생 조치는 생활교육위원회 등으로, 지원은 교원에 준해서 할 수 있다고 매뉴얼은 안내합니다. 셋째, 무엇을. 법과 고시가 정한 유형에 해당해야 합니다.<br>마지막 줄이 중요합니다. 교사 간 갈등이나 관리자와의 갈등은 이 절차가 아닙니다. 신규 교감이 가장 헷갈려하는 지점입니다.</aside>
 </section>
 
 <!-- ===================== '교육활동 중' ===================== -->
@@ -956,7 +973,7 @@ body.print *:hover{translate:none!important;scale:none!important}
   </div>
  </div>
  <div class="src">근거 | 매뉴얼 38–39쪽 Q&A, 69–74쪽(보호조치·특별휴가·공무상 병가·요양·비용·센터), 80–82쪽(아동학대 신고 시 교육감 의견 제출), 83–84쪽(교원보호공제 표준약관)</div>
- <aside class="notes">렌즈 ④는 회복입니다. → 키를 누르면 아래에서부터 한 칸씩 올라갑니다. 1단은 그날 바로 학교장이 할 수 있는 일입니다. 특별휴가는 위원회 전에도 허가할 수 있고 증빙은 나중에 갖춰도 됩니다(38쪽 Q&A). 2단은 마음 돌봄으로, 교육활동보호센터와 연결하는 것입니다. 3단은 특별휴가 후에도 회복이 덜 됐을 때 학교장이 판단하는 공무상 병가 6일 이내, 4단이 공무원연금공단 공무상 요양 승인입니다.<br>오른쪽 비용 부분도 중요합니다. 원칙은 침해 학생 보호자 부담이지만, 기다리면 치료가 늦어지니 관할청이 먼저 내고 나중에 구상할 수 있습니다. 2차시 사례의 선생님은 이 사다리를 4단까지 올라가셨습니다.</aside>
+ <aside class="notes">렌즈 ④는 회복입니다. <span class="web-only">→ 키를 누르면 아래에서부터 한 칸씩 올라갑니다. </span>1단은 그날 바로 학교장이 할 수 있는 일입니다. 특별휴가는 위원회 전에도 허가할 수 있고 증빙은 나중에 갖춰도 됩니다(38쪽 Q&A). 2단은 마음 돌봄으로, 교육활동보호센터와 연결하는 것입니다. 3단은 특별휴가 후에도 회복이 덜 됐을 때 학교장이 판단하는 공무상 병가 6일 이내, 4단이 공무원연금공단 공무상 요양 승인입니다.<br>오른쪽 비용 부분도 중요합니다. 원칙은 침해 학생 보호자 부담이지만, 기다리면 치료가 늦어지니 관할청이 먼저 내고 나중에 구상할 수 있습니다. 2차시 사례의 선생님은 이 사다리를 4단까지 올라가셨습니다.</aside>
 </section>
 
 <!-- ===================== 특별휴가 함정 ===================== -->
@@ -1065,7 +1082,7 @@ body.print *:hover{translate:none!important;scale:none!important}
   <div class="case-panel rv" style="--i:4" id="tl_panel"><h4>타임라인을 재생해 보세요</h4>각 점에는 그날 학교가 한 일과 근거 문서가 들어 있습니다.</div>
  </div>
  <div class="src">근거 | 사례교 기안문 11건(D+4 ~ D+77) · 날수는 달력일 기준 계산</div>
- <aside class="notes">전체 77일을 한 줄로 펼쳐 봤습니다. 재생 버튼을 누르면 날짜별로 학교가 한 일이 나타납니다. 크게 세 구간으로 보시면 됩니다. D+0부터 D+8까지는 <b>신고·분리·보고</b>의 구간, D+8부터 D+29까지는 <b>위원회를 기다리는 3주</b>, D+29 이후는 <b>이행과 회복</b>의 구간입니다. 눈여겨볼 숫자는 발생보고서 제출(D+8)부터 결과 통지(D+29)까지 정확히 21일이라는 점입니다. 매뉴얼의 '21일 이내'가 실제로 그대로 작동했습니다. 그리고 선생님의 회복은 조치 이행이 끝난 뒤에도 계속됐습니다. 사안은 위원회로 끝나지 않는다는 것, 이것이 오늘 2차시에서 가장 드리고 싶은 말씀입니다.</aside>
+ <aside class="notes">전체 77일을 한 줄로 펼쳐 봤습니다. <span class="web-only">재생 버튼을 누르면 날짜별로 학교가 한 일이 나타납니다. </span>크게 세 구간으로 보시면 됩니다. D+0부터 D+8까지는 <b>신고·분리·보고</b>의 구간, D+8부터 D+29까지는 <b>위원회를 기다리는 3주</b>, D+29 이후는 <b>이행과 회복</b>의 구간입니다. 눈여겨볼 숫자는 발생보고서 제출(D+8)부터 결과 통지(D+29)까지 정확히 21일이라는 점입니다. 매뉴얼의 '21일 이내'가 실제로 그대로 작동했습니다. 그리고 선생님의 회복은 조치 이행이 끝난 뒤에도 계속됐습니다. 사안은 위원회로 끝나지 않는다는 것, 이것이 오늘 2차시에서 가장 드리고 싶은 말씀입니다.</aside>
 </section>
 
 <!-- ===================== 장면1 ===================== -->
@@ -1409,6 +1426,7 @@ body.print *:hover{translate:none!important;scale:none!important}
  <aside class="notes">마지막으로 책상 위에 둘 것 네 가지입니다. 전화번호 두 개와 문서 두 개입니다. 번호는 2026년 1월 기준 매뉴얼에 실린 번호이니, 학기 초에 한 번 더 확인해 두십시오. 그리고 아동학대 신고 대응이나 정당한 생활지도 판단이 필요할 때는 고시 해설서를 함께 보셔야 합니다. 질문 받겠습니다.</aside>
 </section>
 </div>
+<div id="pbar"><button type="button" id="pb_back">← 발표 화면으로 <small>P · Esc</small></button><button type="button" id="pb_print">인쇄하기 <small>Ctrl+P</small></button></div>
 <div id="notes"><div class="nh">강사 노트 · N 키로 닫기</div><div id="notes_in"></div></div>
 <div id="nav"><button data-a="prev">‹ 이전</button><button data-a="next">다음 ›</button><button data-a="ov">쪽 목록(O)</button><button data-a="notes">노트(N)</button><button data-a="print">인쇄용 원고(P)</button><button data-a="fs">전체화면(F)</button></div>
 <script>
@@ -1465,13 +1483,18 @@ function closeOv(){stage.classList.remove('ov');pages.forEach(function(p){p.styl
 /* ---------- print mode ---------- */
 function togglePrint(){
  var b=document.body;
- if(b.classList.contains('print')){b.classList.remove('print');stage.classList.remove('static');[].forEach.call(document.querySelectorAll('.pnote'),function(x){x.remove();});fit();go(cur);return;}
+ if(b.classList.contains('print')){b.classList.remove('print');stage.classList.remove('static');[].forEach.call(document.querySelectorAll('.pnote'),function(x){x.remove();});[].forEach.call(document.querySelectorAll('.psheet'),function(w){while(w.firstChild)w.parentNode.insertBefore(w.firstChild,w);w.remove();});pages.forEach(function(pp,j){if(j!==cur){pp.classList.remove('on');pp.classList.toggle('left',j<cur);steps(pp).forEach(function(e){e.classList.remove('show');});}});fit();go(cur);return;}
  closeOv();b.classList.add('print');stage.style.transform='';
  pages.forEach(function(p,i){p.classList.add('on');steps(p).forEach(function(e){e.classList.add('show');});onEnter(p,true);
   var a=p.querySelector('aside.notes'),d=document.createElement('div');d.className='pnote';
-  d.innerHTML='<b>['+(i+1)+'] '+(p.dataset.title||'')+'</b><br>'+(a?a.innerHTML:'');p.after(d);});
+  d.innerHTML='<b>['+(i+1)+'] '+(p.dataset.title||'')+'</b><br>'+(a?a.innerHTML:'');var w=document.createElement('div');w.className='psheet';p.parentNode.insertBefore(w,p);w.appendChild(p);w.appendChild(d);});
  stage.classList.add('static');
+ fitNotes();
 }
+document.getElementById('pb_back').addEventListener('click',function(e){e.stopPropagation();if(document.body.classList.contains('print'))togglePrint();});
+document.getElementById('pb_print').addEventListener('click',function(e){e.stopPropagation();window.print();});
+function fitNotes(){[].forEach.call(document.querySelectorAll('.pnote'),function(d){var f=14;d.style.fontSize=f+'px';d.style.lineHeight='';while(d.scrollHeight>d.clientHeight+1&&f>8.5){f-=.5;d.style.fontSize=f+'px';if(f<11)d.style.lineHeight='1.5';}d.dataset.fs=f;});}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(document.body.classList.contains('print'))fitNotes();});
 /* ---------- keys ---------- */
 addEventListener('keydown',function(e){
  var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='SELECT'||t.tagName==='TEXTAREA'))return;
